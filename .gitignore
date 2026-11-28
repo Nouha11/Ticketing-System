@@ -40,3 +40,7 @@ desktop.ini
 *.log
 logs/
 npm-debug.log*
+
+# Test project build output
+api.Tests/bin/
+api.Tests/obj/
