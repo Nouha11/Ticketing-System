@@ -23,6 +23,15 @@ namespace TicketingApi.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("AiCategory")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AiPriority")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AiSuggestedSolution")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Category")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -125,7 +134,7 @@ namespace TicketingApi.Migrations
                             CreatedAt = new DateTime(2026, 8, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "admin@ticketing.com",
                             FullName = "Admin User",
-                            PasswordHash = "$2a$11$PlcGmX0mYeEX1yU/gVdxCueS.zxI/GVjvbRXhqJR7zpgEEKuI54tO",
+                            PasswordHash = "$2a$11$pnOHKR.N617N7e2SYZ.6UOkJMYtmt8OYWoNwzAvxdXAZLVEKRSW2G",
                             Role = "Admin"
                         },
                         new
@@ -134,7 +143,7 @@ namespace TicketingApi.Migrations
                             CreatedAt = new DateTime(2026, 8, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "agent@ticketing.com",
                             FullName = "Support Agent",
-                            PasswordHash = "$2a$11$Ru9NZ8ZyU2h9F3/euXJ0ve1hjh7lIlDK932o1WUkIH2G4qb/9gPYG",
+                            PasswordHash = "$2a$11$7MU16KYoaME6vHsoDrp5q.xFpT/yHc4X5gA7VA5mmP9pX2l8L5UEe",
                             Role = "Agent"
                         },
                         new
@@ -143,7 +152,7 @@ namespace TicketingApi.Migrations
                             CreatedAt = new DateTime(2026, 8, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "user@ticketing.com",
                             FullName = "Regular User",
-                            PasswordHash = "$2a$11$tB24ROgFbFQ3ezh0eX8QOuR0TY3SKubo5JP5IVBqH6O48oXwOtIbW",
+                            PasswordHash = "$2a$11$ROY2lHTYV3W3CBe.iFABsen1HslT2QWllR4pI1/FMofygFYFvYcGu",
                             Role = "User"
                         });
                 });

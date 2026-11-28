@@ -7,4 +7,7 @@ export interface Ticket {
   category: 'Hardware' | 'Software' | 'Network' | 'Account' | 'Other';
   createdAt: string;
   updatedAt?: string;
+  aiCategory?: string | null;
+  aiPriority?: string | null;
+  aiSuggestedSolution?: string | null;
 }

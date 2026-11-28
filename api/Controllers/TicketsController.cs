@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TicketingApi.Data;
 using TicketingApi.Models;
+using TicketingApi.Services;
 
 namespace TicketingApi.Controllers;
 
@@ -12,10 +13,12 @@ namespace TicketingApi.Controllers;
 public class TicketsController : ControllerBase
 {
     private readonly AppDbContext _db;
+    private readonly ITicketAnalysisService _analysisService;
 
-    public TicketsController(AppDbContext db)
+    public TicketsController(AppDbContext db, ITicketAnalysisService analysisService)
     {
         _db = db;
+        _analysisService = analysisService;
     }
 
     // GET api/tickets — all authenticated users can list tickets
@@ -44,6 +47,14 @@ public class TicketsController : ControllerBase
         ticket.Id = 0;
         ticket.CreatedAt = DateTime.UtcNow;
         ticket.Status = "Open";
+
+        var analysis = await _analysisService.AnalyzeAsync(ticket.Title, ticket.Description);
+        if (analysis is not null)
+        {
+            ticket.AiCategory = analysis.Category;
+            ticket.AiPriority = analysis.Priority;
+            ticket.AiSuggestedSolution = analysis.SuggestedSolution;
+        }
 
         _db.Tickets.Add(ticket);
         await _db.SaveChangesAsync();

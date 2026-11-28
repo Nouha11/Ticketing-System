@@ -10,4 +10,7 @@ public class Ticket
     public string Category { get; set; } = "Other";    // Hardware | Software | Network | Account | Other
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; set; }
+    public string? AiCategory { get; set; }
+    public string? AiPriority { get; set; }
+    public string? AiSuggestedSolution { get; set; }
 }

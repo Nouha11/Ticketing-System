@@ -18,6 +18,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // JWT Token service
 builder.Services.AddScoped<TokenService>();
 
+// HTTP client for LLM API calls
+builder.Services.AddHttpClient("LLMClient");
+builder.Services.AddScoped<ITicketAnalysisService, TicketAnalysisService>();
+
 // JWT Authentication
 var jwtKey = builder.Configuration["Jwt:Key"]!;
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -49,6 +53,9 @@ builder.Services.AddCors(options =>
 // ── App pipeline ──────────────────────────────────────────────────────────────
 
 var app = builder.Build();
+
+if (string.IsNullOrWhiteSpace(app.Configuration["LLM_API_KEY"]))
+    app.Logger.LogWarning("LLM_API_KEY is not configured. AI ticket analysis will be disabled.");
 
 // Auto-migrate and seed on startup
 using (var scope = app.Services.CreateScope())
