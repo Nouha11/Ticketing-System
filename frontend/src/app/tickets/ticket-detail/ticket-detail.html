@@ -1,0 +1,38 @@
+@if (loading()) {
+  <div class="loading">Loading…</div>
+} @else if (error()) {
+  <div class="alert-error">{{ error() }}</div>
+} @else if (ticket(); as t) {
+  <div class="detail-page">
+    <div class="page-header">
+      <h1>🎫 Ticket #{{ t.id }}</h1>
+      <div class="actions">
+        <a [routerLink]="['/tickets', t.id, 'edit']" class="btn btn-secondary">Edit</a>
+        <a routerLink="/tickets" class="btn btn-outline">← Back</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>{{ t.title }}</h2>
+      <p class="description">{{ t.description }}</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="label">Status</span><span class="value">{{ t.status }}</span></div>
+        <div class="meta-item"><span class="label">Priority</span><span class="value">{{ t.priority }}</span></div>
+        <div class="meta-item"><span class="label">Category</span><span class="value">{{ t.category }}</span></div>
+        <div class="meta-item"><span class="label">Created</span><span class="value">{{ t.createdAt | date:'dd/MM/yyyy HH:mm' }}</span></div>
+      </div>
+    </div>
+
+    <div class="card ai-card">
+      <h3>🤖 AI Analysis</h3>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="label">AI Category</span><span class="value">{{ t.aiCategory ?? '—' }}</span></div>
+        <div class="meta-item"><span class="label">AI Priority</span><span class="value">{{ t.aiPriority ?? '—' }}</span></div>
+      </div>
+      <div class="solution">
+        <span class="label">Suggested Solution</span>
+        <p>{{ t.aiSuggestedSolution || 'AI analysis unavailable' }}</p>
+      </div>
+    </div>
+  </div>
+}

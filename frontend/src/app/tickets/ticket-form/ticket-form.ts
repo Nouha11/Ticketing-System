@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { TicketService } from '../../services/ticket.service';
+import { Ticket } from '../../models/ticket.model';
 
 @Component({
   selector: 'app-ticket-form',
@@ -59,7 +60,13 @@ export class TicketFormComponent implements OnInit {
       : this.ticketService.create(this.form.value);
 
     action.subscribe({
-      next: () => this.router.navigate(['/tickets']),
+      next: (ticket) => {
+        if (this.isEdit()) {
+          this.router.navigate(['/tickets']);
+        } else {
+          this.router.navigate(['/tickets', (ticket as Ticket).id]);
+        }
+      },
       error: () => {
         this.error.set('Save failed. Check the API is running.');
         this.submitting.set(false);
