@@ -20,9 +20,9 @@ pipeline {
                 withCredentials([usernamePassword(
                     credentialsId: 'docker-hub-creds',
                     usernameVariable: 'DOCKERHUB_USERNAME',
-                    passwordVariable: 'DOCKERHUB_TOKENJ'
+                    passwordVariable: 'DOCKERHUB_TOKEN'
                 )]) {
-                    sh 'docker login -u %DOCKERHUB_USERNAME% -p %DOCKERHUB_TOKENJ%'
+                    sh "docker login -u $DOCKERHUB_USERNAME -p $DOCKERHUB_TOKEN"
                 }
             }
         }
@@ -75,4 +75,5 @@ pipeline {
         }
     }
 }
+
 
