@@ -137,7 +137,7 @@ public class TicketAnalysisService : ITicketAnalysisService
 
         var body = new
         {
-            model = "llama3-8b-8192",
+            model = "llama-3.3-70b-versatile",
             messages = new[]
             {
                 new { role = "system", content = systemPrompt },
