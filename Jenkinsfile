@@ -11,7 +11,7 @@ pipeline {
 
         stage('Clone Code') {
             steps {
-                bat 'git clone https://github.com/Nouha11/Ticketing-System.git'
+                sh 'git clone https://github.com/Nouha11/Ticketing-System.git'
             }
         }
 
@@ -22,7 +22,7 @@ pipeline {
                     usernameVariable: 'DOCKERHUB_USERNAME',
                     passwordVariable: 'DOCKERHUB_TOKENJ'
                 )]) {
-                    bat 'docker login -u %DOCKERHUB_USERNAME% -p %DOCKERHUB_TOKENJ%'
+                    sh 'docker login -u %DOCKERHUB_USERNAME% -p %DOCKERHUB_TOKENJ%'
                 }
             }
         }
@@ -30,13 +30,13 @@ pipeline {
         stage('Build API Image') {
             steps {
                 dir('Ticketing-System/api') {
-                    bat 'dotnet restore TicketingApi.csproj'
-                    bat 'dotnet publish TicketingApi.csproj -c Release -o ./publish'
+                    sh 'dotnet restore TicketingApi.csproj'
+                    sh 'dotnet publish TicketingApi.csproj -c Release -o ./publish'
                     // Removed --no-cache to avoid re-uploading unchanged base layers
-                    bat 'docker build -t nouhah/ticketing-api .'
+                    sh 'docker build -t nouhah/ticketing-api .'
                     // Added retry mechanism for network flakiness
                     retry(3) {
-                        bat 'docker push nouhah/ticketing-api'
+                        sh 'docker push nouhah/ticketing-api'
                     }
                 }
             }
@@ -46,8 +46,8 @@ pipeline {
         stage('Build Frontend Image') {
             steps {
                 dir('Ticketing-System/frontend') {
-                    bat 'docker build -t nouhah/ticketing-frontend . --no-cache'
-                    bat 'docker push nouhah/ticketing-frontend'
+                    sh 'docker build -t nouhah/ticketing-frontend . --no-cache'
+                    sh 'docker push nouhah/ticketing-frontend'
                 }
             }
         }
@@ -55,9 +55,9 @@ pipeline {
         stage('Run Docker Compose') {
             steps {
                 dir('Ticketing-System') {
-                    bat 'docker compose down --volumes'
-                    bat 'docker compose pull'
-                    bat 'docker compose -f docker-compose.yml up -d'
+                    sh 'docker compose down --volumes'
+                    sh 'docker compose pull'
+                    sh 'docker compose -f docker-compose.yml up -d'
                 }
             }
         }
@@ -71,7 +71,8 @@ pipeline {
             echo 'Pipeline failed'
         }
         always {
-            bat 'docker logout'
+            sh 'docker logout'
         }
     }
 }
+
