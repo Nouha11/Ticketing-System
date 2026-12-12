@@ -137,7 +137,7 @@ public class TicketAnalysisService : ITicketAnalysisService
 
         var body = new
         {
-            model = "llama-3.3-70b-versatile",
+            model = "openai/gpt-oss-120b",
             messages = new[]
             {
                 new { role = "system", content = systemPrompt },
